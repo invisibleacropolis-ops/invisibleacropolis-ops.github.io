@@ -1,0 +1,252 @@
+{
+  "$comment": "Kakuriyo world models made with Meshy (smart topology). Each asset records how it was made, so it can be traced and rebuilt: a reference picture (text_to_image), then image_to_3d with geometry meshy-t2 at a low face budget and a meshy-n1 base-colour texture from that picture. Downloads go to tools/meshy/.cache/<name>.glb; tools/blender/meshy_import.py normalises them into public/kami/models/meshy/<name>.glb. fit = how to scale: [\"height\", h] or [\"width\", w] (largest footprint side) or [\"size\", s] (largest side); origin = base (default, base centred at y=0) or center; yaw = radians to turn the model so its front faces +z; texture = output texture size; glow = hue of painted texels that light up (lantern windows).",
+  "style": "Hand-painted anime background-art style: clean simple shapes, flat painted colour with gentle soft shading, crisp readable silhouette, no fine noise. Isolated on a plain white background, the whole object visible, three-quarter view from slightly above, even soft lighting, no ground shadow.",
+  "assets": [
+    {
+      "name": "lantern",
+      "subject": "A single Japanese stone garden lantern (kasuga-style ishi-doro): hexagonal cap with upturned corners, a lantern chamber with square window openings, a slender post and a wide base. Weathered pale grey granite with soft patches of green moss on the cap and base.",
+      "image_task": "01a26f16-80d8-7672-8f39-3152101415b9",
+      "model_task": "01a26f16-efb5-77c3-af62-3b7425b10cf4",
+      "geometry": "meshy-t2",
+      "texture_model": "meshy-n1",
+      "target_polycount": 2500,
+      "fit": [
+        "height",
+        64
+      ],
+      "yaw": 0,
+      "texture": 512,
+      "glow": "red"
+    },
+    {
+      "name": "torii",
+      "image_task": "01a26f1b-bfff-71ae-afac-75c14a7808f5",
+      "model_task": "01a26f1e-04d8-7024-8335-50f2807e085f",
+      "geometry": "meshy-t2",
+      "texture_model": "meshy-n1",
+      "target_polycount": 2500,
+      "fit": [
+        "width",
+        162
+      ],
+      "yaw": 0,
+      "texture": 512
+    },
+    {
+      "name": "pagoda",
+      "image_task": "01a26f1b-c902-713b-94a2-c0716c9e2861",
+      "model_task": "01a26f1e-0be0-7276-ac1d-eac85643a0ec",
+      "geometry": "meshy-t2",
+      "texture_model": "meshy-n1",
+      "target_polycount": 6000,
+      "fit": [
+        "height",
+        370
+      ],
+      "yaw": 0,
+      "texture": 1024
+    },
+    {
+      "name": "honden",
+      "image_task": "01a26f1b-d289-72ca-8e9b-da40e45ac3b5",
+      "model_task": "01a26f1e-1344-72f2-ba77-38dfbfa7b809",
+      "geometry": "meshy-t2",
+      "texture_model": "meshy-n1",
+      "target_polycount": 6000,
+      "fit": [
+        "width",
+        176
+      ],
+      "yaw": 0,
+      "texture": 1024
+    },
+    {
+      "name": "komainu",
+      "image_task": "01a26f1b-df26-748f-b1aa-40d0f0444cbb",
+      "model_task": "01a26f1e-1aac-7462-971b-33f1fb7c8ee6",
+      "geometry": "meshy-t2",
+      "texture_model": "meshy-n1",
+      "target_polycount": 4000,
+      "fit": [
+        "height",
+        55
+      ],
+      "yaw": 0,
+      "texture": 512
+    },
+    {
+      "name": "minka0",
+      "image_task": "01a26f1b-e519-771c-ae5b-bb55aea7df86",
+      "image_upload": "minka0_fixed.png (background-removal holes filled locally, then uploaded)",
+      "model_task": "01a26f1e-1f8b-70b0-850d-da6ca96f11c6",
+      "geometry": "meshy-t2",
+      "texture_model": "meshy-n1",
+      "target_polycount": 4000,
+      "fit": [
+        "width",
+        120
+      ],
+      "yaw": 0,
+      "texture": 1024
+    },
+    {
+      "name": "minka1",
+      "image_task": "01a26f1b-ee57-76b3-b20e-b130d4ebeebc",
+      "model_task": "01a26f1e-26fa-7281-89fa-818a6772ae27",
+      "geometry": "meshy-t2",
+      "texture_model": "meshy-n1",
+      "target_polycount": 4000,
+      "fit": [
+        "width",
+        128
+      ],
+      "yaw": 0,
+      "texture": 1024
+    },
+    {
+      "name": "minka2",
+      "image_task": "01a26f1b-f7ab-71ef-8ea5-8e52760423e8",
+      "image_upload": "minka2_fixed.png (background-removal holes filled locally, then uploaded)",
+      "model_task": "01a26f1e-2bdc-7773-8f1e-ea44729e04e4",
+      "geometry": "meshy-t2",
+      "texture_model": "meshy-n1",
+      "target_polycount": 3500,
+      "fit": [
+        "width",
+        124
+      ],
+      "yaw": 0,
+      "texture": 1024
+    },
+    {
+      "name": "boulder0",
+      "image_task": "01a26f1b-ffb3-7586-a8ad-a37235228a2f",
+      "model_task": "01a26f1e-334a-7441-ad87-2d76ea69be20",
+      "geometry": "meshy-t2",
+      "texture_model": "meshy-n1",
+      "target_polycount": 800,
+      "fit": [
+        "size",
+        2
+      ],
+      "origin": "center",
+      "yaw": 0,
+      "texture": 512
+    },
+    {
+      "name": "boulder1",
+      "image_task": "01a26f1c-07b9-7038-aed7-031c6bda1c1d",
+      "model_task": "01a26f1e-3ae7-733b-9a86-84990b3ee409",
+      "geometry": "meshy-t2",
+      "texture_model": "meshy-n1",
+      "target_polycount": 600,
+      "fit": [
+        "size",
+        2
+      ],
+      "origin": "center",
+      "yaw": 0,
+      "texture": 512
+    },
+    {
+      "name": "boulder2",
+      "image_task": "01a26f1c-0ff8-779f-bd6d-2eb6702cf5bc",
+      "model_task": "01a26f1e-434b-7760-8d93-c90c6e0a39a5",
+      "geometry": "meshy-t2",
+      "texture_model": "meshy-n1",
+      "target_polycount": 1500,
+      "fit": [
+        "size",
+        2
+      ],
+      "origin": "center",
+      "yaw": 0,
+      "texture": 512
+    },
+    {
+      "name": "sakura",
+      "image_task": "01a26f1c-19eb-7201-b16e-f26d817e1aaa",
+      "model_task": "01a26f1e-4af1-7136-8b45-a010e32095b4",
+      "geometry": "meshy-t2",
+      "texture_model": "meshy-n1",
+      "target_polycount": 3500,
+      "fit": [
+        "height",
+        80
+      ],
+      "yaw": 0,
+      "texture": 512
+    },
+    {
+      "name": "pine",
+      "image_task": "01a26f1c-28be-746d-a310-433427ce7cba",
+      "model_task": "01a26f1e-85b6-769e-a50c-71148a0ce440",
+      "geometry": "meshy-t2",
+      "texture_model": "meshy-n1",
+      "target_polycount": 3000,
+      "fit": [
+        "height",
+        82
+      ],
+      "yaw": 0,
+      "texture": 512
+    },
+    {
+      "name": "cedar",
+      "image_task": "01a26f1c-2e15-737e-82dc-d2543ffba9c9",
+      "model_task": "01a26f1e-5abe-74fb-b8d2-b90006ae5b48",
+      "geometry": "meshy-t2",
+      "texture_model": "meshy-n1",
+      "target_polycount": 2500,
+      "fit": [
+        "height",
+        170
+      ],
+      "yaw": 0,
+      "texture": 512
+    },
+    {
+      "name": "maple",
+      "image_task": "01a26f1c-3421-7087-a9eb-b358a938a903",
+      "model_task": "01a26f1e-921b-775f-94ba-5d103444f9ba",
+      "geometry": "meshy-t2",
+      "texture_model": "meshy-n1",
+      "target_polycount": 3500,
+      "fit": [
+        "height",
+        76
+      ],
+      "yaw": 0,
+      "texture": 512
+    },
+    {
+      "name": "bush",
+      "image_task": "01a26f1c-3dcf-7389-8d41-b8eb3525405e",
+      "image_upload": "bush_fixed.png (background-removal holes filled locally, then uploaded)",
+      "model_task": "01a26f1e-9d9b-7437-bdc8-9b630bb2a96a",
+      "geometry": "meshy-t2",
+      "texture_model": "meshy-n1",
+      "target_polycount": 1500,
+      "fit": [
+        "width",
+        30
+      ],
+      "yaw": 0,
+      "texture": 256
+    },
+    {
+      "name": "bamboo",
+      "image_task": "01a26f1c-4502-73f1-897e-6f7514db03b4",
+      "model_task": "01a26f1e-6ee0-7548-bdb0-4039483aae63",
+      "geometry": "meshy-t2",
+      "texture_model": "meshy-n1",
+      "target_polycount": 2000,
+      "fit": [
+        "height",
+        125
+      ],
+      "yaw": 0,
+      "texture": 512
+    }
+  ]
+}

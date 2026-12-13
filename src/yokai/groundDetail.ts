@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { createRng } from "../scene/random.ts";
 import { createGrassField } from "./grass.ts";
+import { meshyMaterial, meshyModel } from "./meshyKit.ts";
 import { isFree } from "./occupancy.ts";
 import { KAKURIYO, getToonGradient } from "./palette.ts";
 import { POND_CENTER, heightAt, pondShoreRadiiAt, slopeAt } from "./terrain.ts";
@@ -74,6 +75,8 @@ const buildShoreShelf = (): THREE.Mesh => {
   return shore;
 };
 
+const WARM = new THREE.Color("#ffe8cc");
+
 const createRockField = (
   rng: () => number,
   count: number,
@@ -83,16 +86,10 @@ const createRockField = (
   name: string,
 ): THREE.InstancedMesh => {
   const isShore = name === "shore-pebbles";
-  const geometry = new THREE.DodecahedronGeometry(1, 0);
-  const material = new THREE.MeshToonMaterial({
-    color: isShore ? "#e5dcc6" : "#d7dde3",
-    vertexColors: true,
-    gradientMap: getToonGradient(),
-    emissive: isShore ? "#403b31" : "#35404a",
-    emissiveIntensity: 0.62,
-  });
-  (material as THREE.MeshToonMaterial & { flatShading: boolean }).flatShading = true;
-  const mesh = new THREE.InstancedMesh(geometry, material, count);
+  // Painted Meshy stones: flat slabs on the shore, mossy boulders up the talus.
+  const stoneModel = meshyModel(isShore ? "boulder1" : "boulder0");
+  const material = meshyMaterial(stoneModel, "#ffffff", 0.4, 0.32);
+  const mesh = new THREE.InstancedMesh(stoneModel.geometry, material, count);
   mesh.name = name;
   mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(count * 3), 3);
 
@@ -129,6 +126,9 @@ const createRockField = (
     else if (rng() < 0.32) tint.lerp(warmStone, 0.55);
     if (rng() < 0.14) tint.lerp(moss, 0.38);
     tint.offsetHSL((rng() - 0.5) * 0.025, 0, (rng() - 0.5) * 0.07);
+    // A painted stone keeps its own markings; a warm tint pulls its cool
+    // paint back toward the world's grey, and the field's tint varies it.
+    tint.lerp(WARM, 0.72);
     mesh.setColorAt(placed, tint);
     placed += 1;
   }
