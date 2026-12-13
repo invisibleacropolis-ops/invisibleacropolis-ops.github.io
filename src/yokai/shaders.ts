@@ -297,7 +297,7 @@ export const configureCelOutlines = (root: THREE.Object3D): void => {
 
     if (
       object instanceof THREE.InstancedMesh &&
-      (object.userData.inkCanopy === true || object.name === "sakura-crowns" || object.name.startsWith("pine-canopy"))
+      object.userData.inkCanopy === true
     ) {
       canopyInstances.push(object);
     }

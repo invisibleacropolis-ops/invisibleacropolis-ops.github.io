@@ -4,11 +4,11 @@ import { KAKURIYO, getToonGradient, toon } from "./palette.ts";
 import { POND_CENTER, VILLAGE_CENTER, VILLAGE_HEIGHT, heightAt } from "./terrain.ts";
 import { paddyTexture, plasterTexture, thatchTexture, woodTexture } from "./textures.ts";
 import { reserve, reserveLine } from "./occupancy.ts";
-import { archPiece } from "./archKit.ts";
+import { meshyPiece } from "./meshyKit.ts";
 import { createFlipbook } from "./vfx.ts";
 
 /**
- * The farm hamlet: steep-roofed thatched minka gathered on their shelf of
+ * The farm hamlet: painted Meshy minka gathered on their shelf of
  * land, terraced rice paddies stepping down the slope, and a vermilion
  * taiko bridge arching over the pond's outlet stream.
  */
@@ -27,58 +27,6 @@ export type Village = {
   update: (t: number) => void;
 };
 
-const buildMinka = (
-  rng: () => number,
-  thatchMat: THREE.Material,
-  wallMat: THREE.Material,
-  timberMat: THREE.Material,
-  darkMat: THREE.Material
-): THREE.Group => {
-  const house = new THREE.Group();
-  const w = 90 + rng() * 40;
-  const d = 62 + rng() * 22;
-  const wallH = 34;
-
-  const walls = new THREE.Mesh(new THREE.BoxGeometry(w, wallH, d), wallMat);
-  walls.position.y = wallH / 2;
-  house.add(walls);
-
-  // Timber posts at the corners
-  for (const sx of [-1, 1]) {
-    for (const sz of [-1, 1]) {
-      const post = new THREE.Mesh(new THREE.BoxGeometry(6, wallH, 6), timberMat);
-      post.position.set(sx * (w / 2 - 3), wallH / 2, sz * (d / 2 - 3));
-      house.add(post);
-    }
-  }
-
-  // Doorway
-  const door = new THREE.Mesh(new THREE.BoxGeometry(18, 24, 2), darkMat);
-  door.position.set(w * 0.1, 12, d / 2 + 0.6);
-  house.add(door);
-
-  // The steep gasshō thatch: a triangular prism with generous eaves
-  const roofH = 52 + rng() * 16;
-  const shape = new THREE.Shape();
-  shape.moveTo(-(d / 2 + 14), 0);
-  shape.lineTo(d / 2 + 14, 0);
-  shape.lineTo(0, roofH);
-  shape.closePath();
-  const roofGeo = new THREE.ExtrudeGeometry(shape, { depth: w + 22, bevelEnabled: false });
-  roofGeo.translate(0, 0, -(w + 22) / 2);
-  roofGeo.rotateY(Math.PI / 2);
-  const roof = new THREE.Mesh(roofGeo, thatchMat);
-  roof.position.y = wallH - 2;
-  house.add(roof);
-
-  // Ridge cap
-  const ridge = new THREE.Mesh(new THREE.BoxGeometry(w + 26, 5, 10), darkMat);
-  ridge.position.y = wallH + roofH - 2;
-  house.add(ridge);
-
-  return house;
-};
-
 export const createVillage = (): Village => {
   const group = new THREE.Group();
   const walkable: THREE.Mesh[] = [];
@@ -86,9 +34,7 @@ export const createVillage = (): Village => {
   const chimneys: THREE.Vector3[] = [];
 
   const thatchMat = toonTex(thatchTexture());
-  const wallMat = toonTex(plasterTexture("#e8dfc8"));
   const timberMat = toonTex(woodTexture("#5f4432", "#443122"));
-  const darkMat = toon("#3a3028");
   const paddyMat = toonTex(paddyTexture());
   const bundMat = toon("#8a7a52");
   const vermilionMat = toon(KAKURIYO.vermilion);
@@ -101,12 +47,11 @@ export const createVillage = (): Village => {
     const r = 190 + rng() * 190;
     const x = VILLAGE_CENTER.x + Math.cos(angle) * r;
     const z = VILLAGE_CENTER.y + Math.sin(angle) * r * 0.8;
-    // A sculpted minka variant when the kit is loaded. It draws the same
-    // three random numbers the procedural house would, so the rest of the
-    // hamlet (terraces, bridge) keeps its layout.
-    const sculpted = archPiece(`minka${Math.floor(rng() * 3)}`);
-    if (sculpted) { rng(); rng(); }
-    const house = sculpted ?? buildMinka(rng, thatchMat, wallMat, timberMat, darkMat);
+    // One of the three painted Meshy minka. The two spare draws keep the
+    // random sequence, so the rest of the hamlet (terraces, bridge) keeps
+    // the layout it was tuned with.
+    const house = meshyPiece(`minka${Math.floor(rng() * 3)}`);
+    rng(); rng();
     house.position.set(x, heightAt(x, z) - 1, z);
     house.rotation.y = -angle + Math.PI / 2 + (rng() - 0.5) * 0.4;
     group.add(house);

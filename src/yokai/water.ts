@@ -1,9 +1,10 @@
 import * as THREE from "three";
 import { createRng } from "../scene/random.ts";
-import { KAKURIYO, toon } from "./palette.ts";
+import { KAKURIYO } from "./palette.ts";
 import { POND_CENTER, WATER_LEVEL } from "./terrain.ts";
 import { reserve } from "./occupancy.ts";
 import { createFlipbook } from "./vfx.ts";
+import { meshyMaterial, meshyModel } from "./meshyKit.ts";
 
 /**
  * The spirit pond and its waterfall. A rocky bluff rises at the pond's
@@ -180,22 +181,27 @@ export const createWaterFeature = (): WaterFeature => {
   reserve(bluffBase.x, bluffBase.y, 320);
 
   /* ── The bluff: one tight, angular escarpment framing the water channel ── */
-  const rockMat = toon(KAKURIYO.cliff, { flatShading: true });
-  const deepRockMat = toon("#566473", { flatShading: true });
-  const mossMat = toon(KAKURIYO.forestFloor, { flatShading: true });
+  // Painted Meshy stones: cliff shards for the face, the moss-capped
+  // boulder on top and along the shore.
+  const cliff = meshyModel("boulder2");
+  const mossy = meshyModel("boulder0");
+  const rockMat = meshyMaterial(cliff, "#f6e4cc", 0.4, 0.22);
+  const deepRockMat = meshyMaterial(cliff, "#b8a896", 0.4, 0.22);
+  const mossMat = meshyMaterial(mossy, "#fbeedc", 0.75, 0.22);
   // Each stone already has strong cel facets. Individual inverted-hull lines
   // would overlap into black knots; the escarpment reads as one mass instead.
   rockMat.userData.outlineParameters = { visible: false };
   deepRockMat.userData.outlineParameters = { visible: false };
   mossMat.userData.outlineParameters = { visible: false };
-  const boulderGeo = new THREE.IcosahedronGeometry(1, 0);
+  const boulderGeo = cliff.geometry;
+  const capGeo = mossy.geometry;
   const tangent = new THREE.Vector2(-bluffDir.y, bluffDir.x);
   for (let row = 0; row < 5; row += 1) {
     for (let column = -2; column <= 2; column += 1) {
       const isMossCap = row === 4 && rng() < 0.68;
       const isChannelRock = Math.abs(column) <= 1 && row < 4;
       const boulder = new THREE.Mesh(
-        boulderGeo,
+        isMossCap ? capGeo : boulderGeo,
         isMossCap ? mossMat : isChannelRock ? deepRockMat : rockMat,
       );
       const lateral = column * 66 + (row % 2) * 22 + (rng() - 0.5) * 20;
@@ -216,9 +222,10 @@ export const createWaterFeature = (): WaterFeature => {
   }
 
   // A few fallen stones soften the join between the vertical face and shore.
+  const shoreMat = meshyMaterial(mossy, "#e6d6c0", 0.4, 0.22);
   for (let i = 0; i < 5; i += 1) {
     const lateral = (rng() - 0.5) * 360;
-    const shoreRock = new THREE.Mesh(boulderGeo, rng() < 0.3 ? mossMat : rockMat);
+    const shoreRock = new THREE.Mesh(capGeo, rng() < 0.3 ? mossMat : shoreMat);
     shoreRock.position.set(
       bluffBase.x + tangent.x * lateral - bluffDir.x * (75 + rng() * 75),
       WATER_LEVEL + 8 + rng() * 12,

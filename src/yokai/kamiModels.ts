@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
+import { MESHY_MODEL_URLS } from "./meshyKit.ts";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 /**
@@ -9,8 +10,9 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
  * A model is a set of named rigid parts, each already in the local space of
  * the procedural bone it dresses ("head", "ear_n", "leg_lower", "tail", ...).
  * The articulated rig in kamiCharacters.ts keeps every bone, IK chain and
- * animation; a loaded model only replaces the primitive blockout. When a
- * model is missing or fails to load, the procedural character is used.
+ * animation; a loaded model replaces the primitive blockout. Only the kinds
+ * listed in KAMI_MODEL_URLS have one; every other kami is built from its
+ * primitives by design.
  */
 export type SculptPart = {
   geometry: THREE.BufferGeometry;
@@ -78,36 +80,36 @@ function gltfLoader(base: string) {
   return loader;
 }
 
-export async function loadSculptModel(kind: string, url: string, base = "/"): Promise<SculptModel> {
-  const gltf = await gltfLoader(base).loadAsync(url);
-  return registerSculptModel(kind, gltf.scene);
-}
-
 /**
- * World scenery authored in Blender (mountain ranges, ...), kept as loaded
- * scenes: their vertex colours and custom normals are part of the look.
- * A missing entry means the procedural scenery is built instead.
+ * World scenery, kept as loaded scenes: the Blender mountain ranges (their
+ * vertex colours and custom normals are part of the look) and every Meshy
+ * model (meshyKit.ts). All of them are required.
  */
 const worldModels = new Map<string, THREE.Group>();
 export const WORLD_MODEL_URLS: Record<string, string> = {
   mountains: "kami/models/mountains.glb",
-  flora: "kami/models/flora.glb",
-  architecture: "kami/models/architecture.glb",
+  // Meshy models (meshyKit.ts): "meshy/<name>" -> kami/models/meshy/<name>.glb
+  ...MESHY_MODEL_URLS,
 };
-export function getWorldModel(name: string): THREE.Group | undefined {
-  return worldModels.get(name);
+/** A loaded world model; throws, naming its file, if it is unknown or did not load. */
+export function getWorldModel(name: string): THREE.Group {
+  const scene = worldModels.get(name);
+  if (!scene) throw new Error(`Kakuriyo: world model "${name}" is not loaded (${WORLD_MODEL_URLS[name] ?? "not in WORLD_MODEL_URLS"})`);
+  return scene;
 }
 
-/** Fetch every shipped model; a failure only means that piece stays procedural. */
+/** Fetch every shipped model. Any failure rejects, naming the model and its URL. */
 export async function preloadKamiModels(base = "/"): Promise<void> {
+  const load = (label: string, url: string, register: (scene: THREE.Group) => void) =>
+    gltfLoader(base).loadAsync(url).then(
+      (gltf) => register(gltf.scene),
+      (error: unknown) => {
+        throw new Error(`Kakuriyo: the ${label} model failed to load from ${url}: ${error instanceof Error ? error.message : String(error)}`);
+      });
   await Promise.all([
     ...Object.entries(KAMI_MODEL_URLS).map(([kind, path]) =>
-      loadSculptModel(kind, base + path, base).catch((error) => {
-        console.warn(`Kakuriyo: ${kind} model unavailable, using the procedural body`, error);
-      })),
+      load(kind, base + path, (scene) => { registerSculptModel(kind, scene); })),
     ...Object.entries(WORLD_MODEL_URLS).map(([name, path]) =>
-      gltfLoader(base).loadAsync(base + path).then((gltf) => { worldModels.set(name, gltf.scene); }).catch((error) => {
-        console.warn(`Kakuriyo: ${name} model unavailable, using procedural scenery`, error);
-      })),
+      load(name, base + path, (scene) => { worldModels.set(name, scene); })),
   ]);
 }
