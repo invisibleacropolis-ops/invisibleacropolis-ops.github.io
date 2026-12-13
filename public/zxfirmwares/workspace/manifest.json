@@ -1,0 +1,13 @@
+{
+  "schema": "ZX-FM1-MANIFEST-1",
+  "generatedAt": "2026-12-13T12:07:21.218Z",
+  "workbench": {
+    "name": "ZX-Vave FM-1 Workbench",
+    "defaultTarget": "fm1",
+    "supportedTargets": [
+      "fm1",
+      "smk37-pro"
+    ]
+  },
+  "projects": []
+}

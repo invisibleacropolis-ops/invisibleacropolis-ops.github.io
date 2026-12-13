@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ZX-Vave FM-1 Workbench — BlockGUI-powered Agent-first storage and human-friendly view for MVAVE FM-1 custom OS firmware.">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://guoyqsfvqllyhlsrknml.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>ZX-Vave · MVAVE FM-1 Firmware Workbench</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/workbench.css">
+  <script type="module" src="./assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/projects">
+        <img class="brand-logo" src="./assets/favicon.svg" alt="" width="32" height="32">
+        <span>
+          <span class="brand-title">ZX-VAVE</span>
+          <span class="brand-sub">FM-1 Workbench · BlockGUI</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Workbench navigation">
+        <a class="nav-link" data-section="projects" href="#/projects">Projects</a>
+        <a class="nav-link" data-section="emulator" href="#/emulator">FM-1 Emulator</a>
+        <a class="nav-link" data-section="hardware" href="#/hardware">Hardware Guide</a>
+        <a class="nav-link" data-section="agent" href="#/agent">Agent &amp; Sync</a>
+      </nav>
+
+      <div class="topbar-meta">
+        <button type="button" class="btn btn-sm" id="btn-appearance" title="Customize BlockGUI palette, tone, tint, surface, font & motion">Appearance</button>
+      </div>
+    </div>
+    <canvas id="spectrum-bar" class="spectrum-bar-canvas" height="2" aria-hidden="true"></canvas>
+  </header>
+
+  <main id="app" class="container" tabindex="-1">
+    <noscript>
+      <section class="empty-hero">
+        <h2>JavaScript Required</h2>
+        <p>The ZX-Vave FM-1 Workbench requires JavaScript for BlockGUI themes, local project storage, Markdown rendering, and the PI32v2 WebAssembly emulator.</p>
+      </section>
+    </noscript>
+  </main>
+
+  <dialog id="modal" class="modal"></dialog>
+  <div id="toast" class="toast-bar" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -170,15 +170,15 @@ const buildPagesJson = async () => {
 
   // Reviewed nested apps in public/ are copied unchanged by Vite. Register
   // their canonical entry explicitly rather than scanning every app subpage.
-  await fs.access(path.join(ROOT_DIR, 'public/zxfirmwares/projects/index.html'));
+  await fs.access(path.join(ROOT_DIR, 'public/zxfirmwares/index.html'));
   pages.push({
     title: 'ZXFirmwares Lab',
-    url: '/zxfirmwares/projects/',
-    description: 'SMK-37 OS projects, development notebooks and an actual browser CPU/SoC emulator.',
+    url: '/zxfirmwares/',
+    description: 'BlockGUI MVAVE FM-1 custom OS firmware workbench, Agent-first storage, and live PI32v2 browser emulator.',
     category: 'Firmware Development',
     navGroup: 'Workflows',
     priority: 25,
-    statusBadge: 'Experimental',
+    statusBadge: 'Active',
     iconToken: '🛠️',
     audience: 'OS and audio developers',
   });

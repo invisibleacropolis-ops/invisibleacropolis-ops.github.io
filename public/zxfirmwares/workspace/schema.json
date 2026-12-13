@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZX-Vave FM-1 Agent Project Record",
+  "description": "Agent-first project container format stored at site/workspace/projects/<id>/project.json and indexed in site/workspace/manifest.json.",
+  "type": "object",
+  "required": ["schema", "id", "title", "target", "status", "summary", "createdAt", "updatedAt"],
+  "properties": {
+    "schema": { "const": "ZX-FM1-PROJECT-1" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "target": { "type": "string", "enum": ["fm1", "smk37-pro"] },
+    "status": {
+      "type": "string",
+      "enum": ["planning", "active", "testing", "release", "paused", "archived"]
+    },
+    "summary": { "type": "string", "maxLength": 600 },
+    "repoUrl": { "type": "string" },
+    "hardwareNotes": { "type": "string", "maxLength": 2000 },
+    "notebook": { "type": "string", "maxLength": 50000 },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "status": { "type": "string", "enum": ["todo", "in_progress", "done", "blocked"] },
+          "note": { "type": "string" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "activity": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "at", "author", "kind", "title"],
+        "properties": {
+          "id": { "type": "string" },
+          "at": { "type": "string", "format": "date-time" },
+          "author": { "type": "string" },
+          "kind": { "type": "string", "enum": ["update", "decision", "milestone", "build", "issue", "note"] },
+          "title": { "type": "string" },
+          "body": { "type": "string" }
+        }
+      }
+    },
+    "docs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "category", "updatedAt"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "category": { "type": "string", "enum": ["spec", "architecture", "manual", "research", "decision", "notes"] },
+          "path": { "type": "string", "description": "Relative path under project folder (e.g. docs/architecture.md)" },
+          "content": { "type": "string", "description": "Optional inline Markdown when not backed by a file" },
+          "sha256": { "type": "string" },
+          "bytes": { "type": "integer" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "builds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "target", "format", "createdAt"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "target": { "type": "string", "enum": ["fm1", "smk37-pro"] },
+          "format": { "type": "string", "enum": ["raw-xip", "fwsc", "elf", "source", "other"] },
+          "channel": { "type": "string", "enum": ["dev", "beta", "release", "archive"] },
+          "entry": { "type": ["integer", "null"], "description": "Hex/integer XIP entry address (e.g. 33554432 for 0x02000000)" },
+          "mhz": { "type": ["integer", "null"], "enum": [24, 60, 120, 240, null] },
+          "fileName": { "type": "string" },
+          "path": { "type": "string", "description": "Relative path under project folder (e.g. builds/v0.1.0.bin)" },
+          "sha256": { "type": "string" },
+          "bytes": { "type": "integer" },
+          "commit": { "type": "string" },
+          "notes": { "type": "string" },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "mime", "bytes", "sha256", "createdAt"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "category": { "type": "string" },
+          "mime": { "type": "string" },
+          "path": { "type": "string" },
+          "bytes": { "type": "integer" },
+          "sha256": { "type": "string" },
+          "note": { "type": "string" },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}
